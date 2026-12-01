@@ -13,6 +13,12 @@ classdef tConvertTemperature < matlab.unittest.TestCase
             testCase.verifyEqual(back, value, "AbsTol", 1e-12);
         end
 
+        function kelvinRoundTrip(testCase)
+            value = [0 100 273.15];
+            back = convertTemperature(convertTemperature(value, "K", "C"), "C", "K");
+            testCase.verifyEqual(back, value, "AbsTol", 1e-12);
+        end
+
         function invalidUnitErrors(testCase)
             testCase.verifyError(@() convertTemperature(1, "X", "C"), ...
                 "MATLAB:validators:mustBeMember");
