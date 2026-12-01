@@ -11,3 +11,7 @@ Run the tests locally from the repository root:
 addpath("src")
 results = runtests("tests")
 ```
+
+## Performance
+
+`movingAverage` is vectorized with a cumulative sum.
